@@ -1,3 +1,19 @@
+Evaluated Groovy script
+
+String workspace = binding.variables["WORKSPACE"]
+def project = new XmlSlurper().parse(new File("$workspace/pom.xml"))
+String groupId = project.groupId.toString()
+String artifactId = project.artifactId.toString()
+
+Map envs = [:]
+envs["projectGroupId"] = groupId
+envs["projectArtifactId"] = artifactId
+envs["OUTPUT_FOLDER"] = "target"
+
+return envs
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Excute shell
+
 #!/bin/bash
 set -e
 
